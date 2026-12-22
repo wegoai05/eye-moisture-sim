@@ -351,7 +351,7 @@ const sat=T=>0.6108*Math.exp(17.27*T/(T+237.3));
 function env(c){const L=LOC[c.loc],v=WIND[c.wind].v,T=L[c.temp];const Ts=34-(34-T)*(0.06+0.01*v);const D=sat(Ts)-L.RH*sat(T);const E=D*(1+0.12*v)*Math.sqrt(1013/L.P);const d=R*(K*E)**2;return{T,v,RH:L.RH,alt:L.alt,d,eq:100*R/(R+d)}}
 function ttAlert(S,e){if(S<=ALERT)return 0;if(e.eq>=ALERT)return null;return Math.log((S-e.eq)/(ALERT-e.eq))/(R+e.d)}
 const fmt=m=>m<60?Math.round(m)+' 分鐘':Math.floor(m/60)+' 小時 '+Math.round(m%60)+' 分';
-let st={loc:'mtn',wind:'gale',temp:'lo',spd:'5',S:100,t:0,hist:[],paused:false};
+let st={loc:'plain',wind:'calm',temp:'hi',spd:'5',S:100,t:0,hist:[],paused:false};
 let alerted=false;
 function setSeg(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st[g.dataset.k])))}
 function scene(){const e=env(st),m=st.loc==='mtn';$('mtn').style.display=m?'':'none';$('plain').style.display=m?'none':'';
