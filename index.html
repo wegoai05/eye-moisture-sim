@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>眼睛濕度情境模擬</title>
-<meta name="claude:search" content="互動模擬頁：切換平地或高山、強風或無風、氣溫高或低，觀看戴著感測隱形眼鏡的眼睛逐漸變乾的過程。畫面有眼睛特寫、鏡片邊緣感測環、太陽眼鏡鏡框讀取線圈，以及手機 App 即時顯示濕度指數、鏡片含水量與共振頻率。下方比較八種情境多久會出現乾眼警示。點鏡片或鏡框可打開構造圖與解說。">
+<title>淚譯 TearRelay｜眼表乾燥情境模擬</title>
+<meta name="claude:search" content="淚譯 TearRelay 互動模擬頁，頁首標明為模擬資料、非人體實測：切換平地或高山、強風或無風、氣溫高或低，觀看戴著感測隱形眼鏡的眼睛逐漸變乾的過程。畫面有眼睛特寫、鏡片邊緣感測環、太陽眼鏡鏡框讀取線圈，以及手機 App 即時顯示濕度指數、鏡片含水量與共振頻率。下方比較八種情境多久會出現乾眼警示。點鏡片或鏡框可打開構造圖與解說。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -104,12 +104,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .flow span{background:var(--card);border-radius:10px;padding:6px 10px;font-size:15px;font-weight:700}
 .flow i{font-style:normal;color:var(--acc);font-weight:900}
 .spec{font-size:14px;color:var(--mute);margin-top:10px}
+.sim{background:#06223a;color:#fff;text-align:center;font-weight:700;font-size:16px;padding:8px 16px}
 footer{font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
+<div class="sim" role="note">模擬資料，非人體實測</div>
 <header class="band"><div class="wrap">
-<h1>眼睛濕度情境模擬</h1>
+<h1>淚譯 TearRelay｜眼表乾燥情境模擬</h1>
 <p>登山時戴上乾眼感測隱形眼鏡：鏡片邊緣的感測環量鏡片含水量，太陽眼鏡鏡框的線圈負責讀取，手機即時顯示。切換下面的情境，看眼睛變乾的速度有什麼不同。</p>
 <div class="ctrls">
  <div class="grp"><label>地點</label><div class="seg" data-k="loc"><button data-v="plain">平地</button><button data-v="mtn">高山</button></div></div>
