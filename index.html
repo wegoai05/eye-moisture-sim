@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>淚譯 TearRelay｜眼表乾燥情境模擬</title>
-<meta name="claude:search" content="淚譯 TearRelay 互動模擬頁，頁首標明為模擬資料、非人體實測：切換平地或高山、強風或無風、氣溫高或低，觀看戴著感測隱形眼鏡的眼睛逐漸變乾的過程。畫面有眼睛特寫、鏡片邊緣感測環、太陽眼鏡鏡框讀取線圈，以及手機 App 即時顯示濕度指數、鏡片含水量與共振頻率。下方比較八種情境多久會出現濕度警示。點鏡片或鏡框可打開構造圖與解說。">
+<meta name="claude:search" content="淚譯 TearRelay 互動模擬頁，頁首標明為模擬資料、非人體實測：切換平地或高山、強風或無風、氣溫高或低，觀看感測隱形眼鏡的鏡片濕潤指數（眼表乾燥的間接指標）逐漸下降的過程。畫面有眼睛特寫、鏡片邊緣感測環、太陽眼鏡鏡框讀取線圈，以及手機 App 即時顯示鏡片濕潤指數、鏡片含水量與共振頻率。下方比較八種情境多久會出現濕度警示。點鏡片或鏡框可打開構造圖與解說。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -105,6 +105,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .flow i{font-style:normal;color:var(--acc);font-weight:900}
 .spec{font-size:14px;color:var(--mute);margin-top:10px}
 .sim{background:#06223a;color:#fff;text-align:center;font-weight:700;font-size:16px;padding:8px 16px}
+.ind{margin-top:10px;max-width:70ch;background:rgba(255,255,255,.6);border-radius:12px;padding:8px 12px;font-size:15px}
 footer{font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -112,7 +113,8 @@ footer{font-size:14px;color:var(--mute)}
 <div class="sim" role="note">模擬資料，非人體實測</div>
 <header class="band"><div class="wrap">
 <h1>淚譯 TearRelay｜眼表乾燥情境模擬</h1>
-<p>登山時戴上乾眼感測隱形眼鏡：鏡片邊緣的感測環量鏡片含水量，太陽眼鏡鏡框的線圈負責讀取，手機即時顯示。切換下面的情境，看眼睛變乾的速度有什麼不同。</p>
+<p>登山時戴上乾眼感測隱形眼鏡：鏡片邊緣的感測環量鏡片含水量，太陽眼鏡鏡框的線圈負責讀取，手機即時顯示。切換下面的情境，看鏡片濕潤指數下降的速度有什麼不同。</p>
+<p class="ind"><b>關於鏡片濕潤指數：</b>感測環量的是隱形眼鏡的含水量，不是直接量眼睛，因此這個指數是<b>眼表乾燥的間接指標</b>。警示線 40 為暫定值，日後需以淚膜破裂時間（TBUT）等臨床檢查校正。</p>
 <div class="ctrls">
  <div class="grp"><label>地點</label><div class="seg" data-k="loc"><button data-v="plain">平地</button><button data-v="mtn">高山</button></div></div>
  <div class="grp"><label>風</label><div class="seg" data-k="wind"><button data-v="calm">無風</button><button data-v="gale">強風</button></div></div>
@@ -204,10 +206,10 @@ footer{font-size:14px;color:var(--mute)}
 <div class="phone" id="phone"><div class="scr">
  <div class="notch"></div>
  <div class="alert" id="alert"><b>鏡片濕度偏低</b>請休息、避風。若有不適請取下鏡片，並諮詢眼科醫師或藥師。</div>
- <div class="app"><b>眼睛濕度</b><span id="conn">鏡框已連線</span></div>
+ <div class="app"><b>TearRelay</b><span id="conn">鏡框已連線</span></div>
  <div class="gauge">
   <svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="#e1e9f1" stroke-width="14"/><circle id="garc" cx="85" cy="85" r="70" fill="none" stroke="#1aa37a" stroke-width="14" stroke-linecap="round" transform="rotate(-90 85 85)" stroke-dasharray="440" stroke-dashoffset="0"/></svg>
-  <div class="v"><b id="score">100</b><span>濕度指數</span></div>
+  <div class="v"><b id="score">100</b><span>鏡片濕潤指數</span></div>
  </div>
  <div class="status" id="status">濕潤</div>
  <div class="rows">
@@ -225,7 +227,7 @@ footer{font-size:14px;color:var(--mute)}
 
 <section class="band"><div class="wrap">
 <h2>八種情境比較：高山加強風最快出現濕度警示</h2>
-<p style="margin:0;color:var(--mute)">長條是穩定後的濕度指數，紅色虛線是警示線 40。右側是從剛戴上到出現警示的時間。點一列就能切換到那個情境。</p>
+<p style="margin:0;color:var(--mute)">長條是穩定後的鏡片濕潤指數，紅色虛線是暫定警示線 40。右側是從剛戴上到出現警示的時間。點一列就能切換到那個情境。</p>
 <div class="cmp" id="cmp"></div>
 </div></section>
 
@@ -235,7 +237,7 @@ footer{font-size:14px;color:var(--mute)}
  <div><b>感測</b><p>鏡片邊緣一圈指叉電極，鏡片脫水時電容變小。</p></div>
  <div><b>傳輸</b><p>電極和線圈組成 LC 共振電路，電容變小使共振頻率升高，不需電池。</p></div>
  <div><b>讀取</b><p>太陽眼鏡鏡框的線圈定時讀取頻率，鏡腳的溫濕度感測器記錄環境。</p></div>
- <div><b>提醒</b><p>手機換算濕度指數，低於 40 時震動提醒休息、避風；若有不適請取下鏡片，並諮詢眼科醫師或藥師。</p></div>
+ <div><b>提醒</b><p>手機換算鏡片濕潤指數，低於暫定警示線 40 時震動提醒休息、避風；若有不適請取下鏡片，並諮詢眼科醫師或藥師。</p></div>
 </div>
 <footer><p>本頁為教學用的簡化模型：蒸發量依眼表與空氣的水氣壓差、風速與高山低氣壓估算，數值僅供示意，並非臨床數據。情境設定：平地海拔 0 m、相對濕度 65%、高溫 32°C、低溫 8°C；高山海拔 3500 m、相對濕度 35%、高溫 18°C、低溫 −5°C；無風 0.5 m/s、強風 10 m/s。</p></footer>
 </div></section>
@@ -294,7 +296,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="ov" id="ovGl" role="dialog" aria-modal="true" aria-labelledby="tGl"><div class="pan">
 <button class="x" data-close aria-label="關閉">×</button>
 <h2 id="tGl">太陽眼鏡：讀取、供電、顯示與傳輸</h2>
-<div class="flow"><span>鏡框線圈掃頻讀取</span><i>→</i><span>找出共振頻率</span><i>→</i><span>微控制器換算濕度指數</span><i>→</i><span>藍牙低功耗</span><i>→</i><span>手機／智慧手錶</span></div>
+<div class="flow"><span>鏡框線圈掃頻讀取</span><i>→</i><span>找出共振頻率</span><i>→</i><span>微控制器換算鏡片濕潤指數</span><i>→</i><span>藍牙低功耗</span><i>→</i><span>手機／智慧手錶</span></div>
 <div class="pg">
 <svg viewBox="0 0 560 400" role="img" aria-label="太陽眼鏡元件配置與無線傳輸示意圖">
  <path d="M40 120 Q40 80 90 80 L240 80 Q270 80 270 110 L262 180 Q255 230 190 230 L110 230 Q50 230 44 170Z" fill="#3c4f63" fill-opacity=".35" stroke="#1d2a36" stroke-width="10"/>
@@ -331,7 +333,7 @@ footer{font-size:14px;color:var(--mute)}
  <li><b>讀取方式</b><span>鏡框線圈在 13.56 MHz 附近掃頻，找出鏡片電路吸收最多能量的頻率（共振頻率）。距離只有 1 到 2 公分，在近場通訊範圍內。每 30 秒讀一次，強風或高山時可自動加快。</span></li>
  <li><b>電源</b><span>鏡片本身沒有電池，靠鏡框線圈的磁場感應。鏡腳裡放小型鋰電池，供讀取晶片、藍牙和感測器使用，用 USB-C 充電，登山前充飽即可。</span></li>
  <li><b>顯示</b><span>鏡框內側一顆小 LED：綠色濕潤、黃色偏乾、紅色濕度偏低；搭配鏡腳震動，不必拿出手機也知道。詳細數值和趨勢圖看手機。</span></li>
- <li><b>傳到手機或智慧手錶</b><span>以藍牙低功耗傳送濕度指數、頻率和環境數據。手機 App 畫趨勢、預估多久會乾；智慧手錶只顯示指數並震動提醒，戴手套也方便看。領隊手機可同時看到全隊狀態。</span></li>
+ <li><b>傳到手機或智慧手錶</b><span>以藍牙低功耗傳送鏡片濕潤指數、頻率和環境數據。手機 App 畫趨勢、預估多久會乾；智慧手錶只顯示指數並震動提醒，戴手套也方便看。領隊手機可同時看到全隊狀態。</span></li>
  <li><b>環境與眨眼感測</b><span>鏡腳的溫濕度和氣壓感測器，用來修正溫度對電容的影響並預測乾燥速度；鼻樑的紅外線感測器記錄眨眼次數。</span></li>
 </ul>
 <p class="spec">讀取頻率、電池與元件配置為提案設計，尚未實測。</p>
