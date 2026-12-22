@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>淚譯 TearRelay｜眼表乾燥情境模擬</title>
-<meta name="claude:search" content="淚譯 TearRelay 互動模擬頁，頁首標明為模擬資料、非人體實測：切換平地或高山、強風或無風、氣溫高或低，觀看戴著感測隱形眼鏡的眼睛逐漸變乾的過程。畫面有眼睛特寫、鏡片邊緣感測環、太陽眼鏡鏡框讀取線圈，以及手機 App 即時顯示濕度指數、鏡片含水量與共振頻率。下方比較八種情境多久會出現乾眼警示。點鏡片或鏡框可打開構造圖與解說。">
+<meta name="claude:search" content="淚譯 TearRelay 互動模擬頁，頁首標明為模擬資料、非人體實測：切換平地或高山、強風或無風、氣溫高或低，觀看戴著感測隱形眼鏡的眼睛逐漸變乾的過程。畫面有眼睛特寫、鏡片邊緣感測環、太陽眼鏡鏡框讀取線圈，以及手機 App 即時顯示濕度指數、鏡片含水量與共振頻率。下方比較八種情境多久會出現濕度警示。點鏡片或鏡框可打開構造圖與解說。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -203,7 +203,7 @@ footer{font-size:14px;color:var(--mute)}
 
 <div class="phone" id="phone"><div class="scr">
  <div class="notch"></div>
- <div class="alert" id="alert"><b>乾眼警示</b>眼睛濕度偏低，請點人工淚液；若持續不適請摘下鏡片。</div>
+ <div class="alert" id="alert"><b>鏡片濕度偏低</b>請休息、避風。若有不適請取下鏡片，並諮詢眼科醫師或藥師。</div>
  <div class="app"><b>眼睛濕度</b><span id="conn">鏡框已連線</span></div>
  <div class="gauge">
   <svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="#e1e9f1" stroke-width="14"/><circle id="garc" cx="85" cy="85" r="70" fill="none" stroke="#1aa37a" stroke-width="14" stroke-linecap="round" transform="rotate(-90 85 85)" stroke-dasharray="440" stroke-dashoffset="0"/></svg>
@@ -219,12 +219,12 @@ footer{font-size:14px;color:var(--mute)}
   <div><span>海拔</span><b id="ea">0 m</b></div>
  </div>
  <div class="spark"><span>過去 2 小時　<b id="eta" style="color:#10223a"></b></span><svg id="sp" viewBox="0 0 280 60" preserveAspectRatio="none"><line x1="0" x2="280" y1="36" y2="36" stroke="#ff5a3c" stroke-dasharray="4 4"/><polyline id="pl" fill="none" stroke="#10223a" stroke-width="2.5"/></svg></div>
- <button class="drop" id="drop">已點人工淚液</button>
+ <button class="drop" id="drop">模擬：濕度回升</button>
 </div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>八種情境比較：高山加強風最快出現乾眼警示</h2>
+<h2>八種情境比較：高山加強風最快出現濕度警示</h2>
 <p style="margin:0;color:var(--mute)">長條是穩定後的濕度指數，紅色虛線是警示線 40。右側是從剛戴上到出現警示的時間。點一列就能切換到那個情境。</p>
 <div class="cmp" id="cmp"></div>
 </div></section>
@@ -235,7 +235,7 @@ footer{font-size:14px;color:var(--mute)}
  <div><b>感測</b><p>鏡片邊緣一圈指叉電極，鏡片脫水時電容變小。</p></div>
  <div><b>傳輸</b><p>電極和線圈組成 LC 共振電路，電容變小使共振頻率升高，不需電池。</p></div>
  <div><b>讀取</b><p>太陽眼鏡鏡框的線圈定時讀取頻率，鏡腳的溫濕度感測器記錄環境。</p></div>
- <div><b>提醒</b><p>手機換算濕度指數，低於 40 時震動提醒點人工淚液。</p></div>
+ <div><b>提醒</b><p>手機換算濕度指數，低於 40 時震動提醒休息、避風；若有不適請取下鏡片，並諮詢眼科醫師或藥師。</p></div>
 </div>
 <footer><p>本頁為教學用的簡化模型：蒸發量依眼表與空氣的水氣壓差、風速與高山低氣壓估算，數值僅供示意，並非臨床數據。情境設定：平地海拔 0 m、相對濕度 65%、高溫 32°C、低溫 8°C；高山海拔 3500 m、相對濕度 35%、高溫 18°C、低溫 −5°C；無風 0.5 m/s、強風 10 m/s。</p></footer>
 </div></section>
@@ -330,7 +330,7 @@ footer{font-size:14px;color:var(--mute)}
 <ul class="parts">
  <li><b>讀取方式</b><span>鏡框線圈在 13.56 MHz 附近掃頻，找出鏡片電路吸收最多能量的頻率（共振頻率）。距離只有 1 到 2 公分，在近場通訊範圍內。每 30 秒讀一次，強風或高山時可自動加快。</span></li>
  <li><b>電源</b><span>鏡片本身沒有電池，靠鏡框線圈的磁場感應。鏡腳裡放小型鋰電池，供讀取晶片、藍牙和感測器使用，用 USB-C 充電，登山前充飽即可。</span></li>
- <li><b>顯示</b><span>鏡框內側一顆小 LED：綠色濕潤、黃色偏乾、紅色乾眼警示；搭配鏡腳震動，不必拿出手機也知道。詳細數值和趨勢圖看手機。</span></li>
+ <li><b>顯示</b><span>鏡框內側一顆小 LED：綠色濕潤、黃色偏乾、紅色濕度偏低；搭配鏡腳震動，不必拿出手機也知道。詳細數值和趨勢圖看手機。</span></li>
  <li><b>傳到手機或智慧手錶</b><span>以藍牙低功耗傳送濕度指數、頻率和環境數據。手機 App 畫趨勢、預估多久會乾；智慧手錶只顯示指數並震動提醒，戴手套也方便看。領隊手機可同時看到全隊狀態。</span></li>
  <li><b>環境與眨眼感測</b><span>鏡腳的溫濕度和氣壓感測器，用來修正溫度對電容的影響並預測乾燥速度；鼻樑的紅外線感測器記錄眨眼次數。</span></li>
 </ul>
@@ -362,7 +362,7 @@ function scene(){const e=env(st),m=st.loc==='mtn';$('mtn').style.display=m?'':'n
  cmp();}
 function col(S){return S>=70?'#1aa37a':S>=ALERT?'#f0a400':'#ff5a3c'}
 function draw(){const S=st.S,c=col(S);$('score').textContent=Math.round(S);$('garc').setAttribute('stroke',c);$('garc').setAttribute('stroke-dashoffset',440*(1-S/100));
- $('status').textContent=S>=70?'濕潤':S>=ALERT?'偏乾，注意':'乾眼警示';$('status').style.color=c;
+ $('status').textContent=S>=70?'濕潤':S>=ALERT?'偏乾，注意':'濕度偏低';$('status').style.color=c;
  const W=38+0.2*S,C=4+0.06*S,f=13.56*Math.sqrt(10/C);$('water').textContent=W.toFixed(1)+'%';$('freq').textContent=f.toFixed(2)+' MHz';
  $('ring').setAttribute('stroke',c);$('veins').setAttribute('opacity',Math.max(0,(80-S)/60).toFixed(2));$('tear').setAttribute('stroke-width',(1+S/25).toFixed(1));$('tear').setAttribute('opacity',(.2+S/200).toFixed(2));
  const h=Math.floor(st.t/60);$('clock').textContent=`登山 ${h} 小時 ${Math.floor(st.t%60)} 分`;
